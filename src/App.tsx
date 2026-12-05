@@ -121,46 +121,161 @@ function MobileMenu({ onClose, onPreviewCv }: { onClose: () => void; onPreviewCv
   );
 }
 
-function Hero() {
+function Hero({ onPreviewCv }: { onPreviewCv: () => void }) {
   return (
     <section className="hero" id="top">
       <div className="container-wide">
-        <div className="hero-top">
-          <h1 className="hero-title" data-testid="heading-hero">
-            Hi, I&apos;m Daffa.
-            <em>Bachelor of Computer Science</em>
-          </h1>
-          <div className="hero-badge" data-testid="text-hero-badge">
-            Informatics Alumni of FTI UNSAP / UI/UX &amp; Web Development Enthusiast
-          </div>
-        </div>
-        <div className="hero-stage">
-          <div className="availability" data-testid="status-availability">
-            <span className="availability-dot" />
-            Open to entry-level IT roles, internships, &amp; freelance
-          </div>
-          <img
-            className="hero-figure"
-            src="/daffa-personal-photo.png"
-            alt="Daffa Putra Emeral, Informatics student and developer"
-            data-testid="img-hero-portrait"
-          />
-          <p className="hero-note">
-            Informatics graduate passionate about designing intuitive digital interfaces in Figma and building functional web applications with Python, Flask, and Tailwind CSS.
-          </p>
-          <div className="hero-proof" data-testid="text-client-proof">
-            <div className="tech-stack" aria-label="Tech stack and tools">
-              {['Python', 'Flask', 'Tailwind', 'HTML', 'Figma', 'Chart.js'].map((tool) => (
-                <span className="tech-tool" key={tool}>{tool}</span>
-              ))}
+        <div className="hero-center-wrap">
+          <div className="hero-grid">
+            {/* Status Badge khusus Mobile (di atas Arch) */}
+            <div className="availability availability-mobile" data-testid="status-availability-mobile">
+              <span className="availability-dot" />
+              Open to entry-level IT roles, internships, &amp; freelance
+            </div>
+
+            {/* KOLOM KIRI: TEKS, CTA & TECH STACK */}
+            <div className="hero-left">
+              <div className="availability" data-testid="status-availability">
+                <span className="availability-dot" />
+                Open to entry-level IT roles, internships, &amp; freelance
+              </div>
+
+              <div className="hero-top">
+                <h1 className="hero-title" data-testid="heading-hero">
+                  Hi, I&apos;m Daffa.
+                  <em>Bachelor of Computer Science</em>
+                </h1>
+                <div className="hero-badge" data-testid="text-hero-badge">
+                  Informatics Alumni of FTI UNSAP / UI/UX &amp; Web Development Enthusiast
+                </div>
+              </div>
+
+              <p className="hero-note">
+                Informatics graduate passionate about designing intuitive digital interfaces in{' '}
+                <strong>Figma</strong> and building <strong>functional web applications</strong> with{' '}
+                <strong>Python, Flask, and Tailwind CSS</strong>.
+              </p>
+
+              <div className="hero-actions">
+                <a className="pill-button" href="#contact" data-testid="link-hero-contact">
+                  Let&apos;s Talk <ArrowUpRight size={14} />
+                </a>
+                <button
+                  type="button"
+                  className="pill-button pill-button-outline"
+                  onClick={onPreviewCv}
+                  data-testid="button-hero-download-cv"
+                >
+                  Download CV <Download size={14} />
+                </button>
+              </div>
+
+              <div className="hero-proof" data-testid="text-client-proof">
+                <div className="tech-stack" aria-label="Tech stack and tools">
+                  {['Python', 'Flask', 'Tailwind', 'HTML', 'Figma', 'Chart.js'].map((tool) => (
+                    <span className="tech-tool" key={tool}>{tool}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* KOLOM KANAN: ARCH 3D POP-OUT + STIKER DIE-CUT */}
+            <div className="hero-right">
+              <div className="hero-arch-scene">
+                {/* Layer 1: Soft Blue Radial Glow */}
+                <div className="hero-arch-glow" aria-hidden="true" />
+
+                {/* Layer 2: Bingkai Arch Grid Biru-Putih */}
+                <div className="hero-arch-frame arch-grid-bg">
+                  <div className="hero-arch-inner-border" aria-hidden="true" />
+                  {/* Layer 3: Foto Cutout 3D Pop-Out */}
+                  <div className="hero-arch-cutout-clip">
+                    <img
+                      className="hero-figure"
+                      src="/daffa-personal-photo.png"
+                      alt="Daffa Putra Emeral, Informatics student and developer"
+                      data-testid="img-hero-portrait"
+                    />
+                  </div>
+                </div>
+
+                {/* Stiker 1: Peace! (Kiri Atas) */}
+                <div className="hero-sticker sticker-peace animate-float-slow" aria-hidden="true">
+                  <div className="sticker-peace-card">
+                    <span className="sticker-peace-emoji">✌️</span>
+                    <span className="sticker-peace-label">Peace!</span>
+                  </div>
+                </div>
+
+                {/* Stiker 2: Hi! Speech Bubble SVG Utuh */}
+                <div className="hero-sticker sticker-hi animate-float-delayed" aria-hidden="true">
+                  <svg
+                    width="76"
+                    height="58"
+                    viewBox="0 0 76 58"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="sticker-hi-svg"
+                  >
+                    <path
+                      d="M38 6C54.5 6 68 15.2 68 26.5C68 37.8 54.5 47 38 47C33.4 47 29.1 46.3 25.2 45L14 51L17.6 40.8C11.7 37.1 8 32.1 8 26.5C8 15.2 21.5 6 38 6Z"
+                      fill="#FFFFFF"
+                      stroke="#FFFFFF"
+                      strokeWidth="7"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M38 6C54.5 6 68 15.2 68 26.5C68 37.8 54.5 47 38 47C33.4 47 29.1 46.3 25.2 45L14 51L17.6 40.8C11.7 37.1 8 32.1 8 26.5C8 15.2 21.5 6 38 6Z"
+                      fill="#FFE047"
+                      stroke="#1A1A1A"
+                      strokeWidth="2.2"
+                      strokeLinejoin="round"
+                    />
+                    <text
+                      x="38"
+                      y="32"
+                      textAnchor="middle"
+                      fill="#1A1A1A"
+                      fontSize="18"
+                      fontWeight="800"
+                      fontFamily="sans-serif"
+                    >
+                      Hi!
+                    </text>
+                  </svg>
+                </div>
+
+                {/* Stiker 3: Sparkle Biru (Kiri Bawah) */}
+                <svg viewBox="0 0 40 40" className="hero-sticker sticker-sparkle" aria-hidden="true">
+                  <path
+                    d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z"
+                    fill="#7DD3FC"
+                    stroke="#1A1A1A"
+                    strokeWidth="2"
+                  />
+                </svg>
+
+                {/* Stiker 4: Bintang Kuning Kecil (Kanan Tengah) */}
+                <svg viewBox="0 0 40 40" className="hero-sticker sticker-star" aria-hidden="true">
+                  <polygon
+                    points="20,2 25,14 38,15 28,24 31,37 20,30 9,37 12,24 2,15 15,14"
+                    fill="#FFE047"
+                    stroke="#1A1A1A"
+                    strokeWidth="2"
+                  />
+                </svg>
+
+                {/* Stiker 5: Pita Tape UI/UX & WEB DEV (Kanan Bawah) */}
+                <div className="hero-sticker sticker-tape" aria-hidden="true">
+                  <div className="sticker-tape-box">
+                    <span>UI/UX &amp; WEB DEV</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-          <div className="hero-actions">
-            <a className="pill-button" href="#contact" data-testid="link-hero-contact">
-              Let&apos;s Talk <ArrowUpRight size={14} />
-            </a>
-          </div>
         </div>
+
         <div className="hero-foot">
           <span className="scroll-cue"><ArrowDownRight size={13} /> Scroll to explore</span>
           <span className="hero-index section-index" data-testid="index-hero">01 / 05</span>
@@ -753,7 +868,7 @@ function Home() {
       <Navigation onOpenMenu={() => setMenuOpen((open) => !open)} onPreviewCv={() => setCvPreviewOpen(true)} />
       {menuOpen && <MobileMenu onClose={() => setMenuOpen(false)} onPreviewCv={() => setCvPreviewOpen(true)} />}
       <div className="above-the-fold">
-        <Hero />
+        <Hero onPreviewCv={() => setCvPreviewOpen(true)} />
         <Marquee />
       </div>
       <section id="about">
